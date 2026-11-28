@@ -105,6 +105,12 @@ async function prepare(d: Deps, parent: string) {
   const snapshot = buildSnapshot(rows, committed.snapshot);
   const contentSha256 = await contentHash(snapshot, d.sha256Hex);
   const html = renderExpected({ template: committed.template, snapshot, waIcon: committed.icon });
+  // Server-side check: the sharing image must be the repository default or a library image. The admin editor
+  // checks this too, but the database accepts any text, so the publish path must refuse anything else.
+  const og = (snapshot.site as { og_image_path?: string }).og_image_path ?? '';
+  if (og !== '/og-image.png' && !ASSET_REF.test(og)) {
+    throw new HttpError(409, 'the sharing image must be the default image or an image from the library');
+  }
   const assets: { repoPath: string; ref: AssetRef; bytes: Uint8Array; sha256: string }[] = [];
   for (const ref of assetRefs(snapshot)) {
     const row = await d.db.mediaById(ref.id);

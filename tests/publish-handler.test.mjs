@@ -16,7 +16,7 @@ const shaBytes = (b) => crypto.createHash('sha256').update(b).digest('hex');
 const results = [];
 const check = (ok, msg) => results.push([ok ? 'PASS' : 'FAIL', msg]);
 const ADMIN_TOKEN = 'admin-session-token-test';
-const SECRET = 'ghp_TEST_SECRET_DO_NOT_LEAK';
+const SECRET = 'TEST_ONLY_SERVER_SECRET_NOT_REAL';
 
 // ---------- Fake repository (in memory). Commits are immutable; the branch moves only with compare-and-set. ----------
 function makeRepo() {
@@ -299,6 +299,19 @@ async function run() {
     check(refused, 'a moved branch makes the update fail with 422, and the error carries no token');
     await moved.catch(() => {});
     try { await gh.commit('h1', [], 'empty'); check(false, 'empty commit refused'); } catch { check(true, 'empty commit refused'); }
+  }
+
+  // Sharing image must be the default or a library image, even when written directly to the database
+  {
+    const repo = makeRepo(); const db = makeDb(repo); const { deps } = makeDeps({ repo, db }); const h = createHandler(deps);
+    db.rows.site_settings.og_image_path = 'https://evil.example/x.png';
+    check((await ok(h, { action: 'preview' })).status === 409 && repo.state.log.length === 0, 'a sharing image outside the default or the library is refused');
+  }
+  // Head values: quotes and angle brackets are escaped; ampersands stay as the approved page writes them
+  {
+    const { renderSite } = await import('../scripts/site-rules.mjs');
+    const v = renderSite('seo_title', { seo_title: 'A "quoted" <b>x</b> & y' });
+    check(v === 'A &quot;quoted&quot; &lt;b&gt;x&lt;/b&gt; & y', 'head values escape quotes and angle brackets and keep ampersands');
   }
 
   // Stored form of the contract

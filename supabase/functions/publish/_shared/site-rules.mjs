@@ -3,6 +3,8 @@
 import { esc } from './render-rules.mjs';
 
 const digits = (s) => s.replace(/[^\d+]/g, '');
+// Escapes what could end an attribute or start a tag. "&" is left alone (see renderSite).
+const attr = (s) => String(s).replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export const SITE_TOKENS = {
   seo_title: { raw: true, from: 'seo_title' },
@@ -34,5 +36,7 @@ export function renderSite(key, site) {
   const rule = SITE_TOKENS[key];
   if (!rule) throw new Error(`unknown site token ${key}`);
   if (rule.derive) return rule.derive(site);
-  return rule.raw ? site[rule.from] : esc(site[rule.from]);
+  // Raw values keep "&" as the approved page writes it, but quotes and angle brackets are always escaped,
+  // so a stored value cannot close the attribute or add markup. Existing values contain none of these.
+  return rule.raw ? attr(site[rule.from]) : esc(site[rule.from]);
 }
