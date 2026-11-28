@@ -118,6 +118,11 @@
         <li><button type="button" class="adm-navbtn on" data-panel="overview" data-icon="overview" aria-current="page" title="Overview"><span class="adm-navlabel">Overview</span></button></li>
         <li><button type="button" class="adm-navbtn" data-panel="content" data-icon="content" aria-current="false" title="Content management"><span class="adm-navlabel">Content management</span></button></li>
         <li><button type="button" class="adm-navbtn sub" data-panel="hero" data-icon="hero" aria-current="false" title="Hero"><span class="adm-navlabel">Hero</span></button></li>
+        <li><button type="button" class="adm-navbtn sub" data-panel="achievements" data-icon="content" aria-current="false" title="Achievements"><span class="adm-navlabel">Achievements</span></button></li>
+        <li><button type="button" class="adm-navbtn sub" data-panel="contact" data-icon="content" aria-current="false" title="Contact"><span class="adm-navlabel">Contact</span></button></li>
+        <li><button type="button" class="adm-navbtn sub" data-panel="footer" data-icon="content" aria-current="false" title="Footer and search"><span class="adm-navlabel">Footer and search</span></button></li>
+        <li><button type="button" class="adm-navbtn sub" data-panel="experience" data-icon="content" aria-current="false" title="Experience"><span class="adm-navlabel">Experience</span></button></li>
+        <li><button type="button" class="adm-navbtn sub" data-panel="capabilities" data-icon="content" aria-current="false" title="Capabilities and projects"><span class="adm-navlabel">Capabilities and projects</span></button></li>
         <li><button type="button" class="adm-navbtn" data-panel="media" data-icon="media" aria-current="false" title="Media library"><span class="adm-navlabel">Media library</span></button></li>
         <li><button type="button" class="adm-navbtn" data-panel="resume" data-icon="resume" aria-current="false" title="Résumé manager"><span class="adm-navlabel">Résumé manager</span></button></li>
       </ul>
@@ -228,7 +233,7 @@
             </article>
             <article class="adm-card">
               <div class="adm-actions-row" style="flex-direction:column">
-                <button type="button" class="adm-btn" data-panel="hero">Edit hero draft</button>
+                <button type="button" class="adm-btn" data-panel="hero">Edit hero</button>
                 <button type="button" class="adm-btn ghost" data-panel="media">Open media library</button>
                 <button type="button" class="adm-btn ghost" data-panel="resume">Upload a résumé draft</button>
                 <button type="button" class="adm-btn ghost" data-panel="health">Run website checks</button>
@@ -270,15 +275,15 @@
             <dt>Required fields</dt><dd id="hc-required">Not loaded</dd>
             <dt>Optional fields</dt><dd id="hc-optional">Not loaded</dd>
           </dl>
-          <p class="adm-note">Required: name, eyebrow line, role line, positioning statement, credibility line. Optional: proof line, pull quote. Counted from the saved draft, not unsaved edits. Other editors are not built yet, so they are not measured.</p>
+          <p class="adm-note">Required: name, eyebrow line, role line, positioning statement, credibility line. Optional: proof line, pull quote. Counted from the saved CMS record, not unsaved edits. Other editors are not built yet, so they are not measured.</p>
         </article>
 <ul class="adm-list">
           <li><span class="adm-item-main"><strong>Hero</strong><br>Name, role, positioning, buttons and counters</span><button type="button" class="adm-btn" style="width:auto;margin:0" data-panel="hero">Open editor</button></li>
-          <li><span class="adm-item-main"><strong>Experience</strong><br>Career roles, timeline and bullets</span><span class="adm-tag plan">Not built yet</span></li>
-          <li><span class="adm-item-main"><strong>Achievements</strong><br>Performance and impact figures</span><span class="adm-tag plan">Not built yet</span></li>
-          <li><span class="adm-item-main"><strong>Capabilities and projects</strong></span><span class="adm-tag plan">Not built yet</span></li>
-          <li><span class="adm-item-main"><strong>Contact</strong><br>Phone numbers, email, links and availability</span><span class="adm-tag plan">Not built yet</span></li>
-          <li><span class="adm-item-main"><strong>Footer and search settings</strong><br>Footer text and sharing metadata</span><span class="adm-tag plan">Not built yet</span></li>
+          <li><span class="adm-item-main"><strong>Experience</strong><br>Career roles, timeline and bullets</span><button type="button" class="adm-btn" style="width:auto;margin:0" data-panel="experience">Open editor</button></li>
+          <li><span class="adm-item-main"><strong>Achievements</strong><br>Performance and impact figures</span><button type="button" class="adm-btn" style="width:auto;margin:0" data-panel="achievements">Open editor</button></li>
+          <li><span class="adm-item-main"><strong>Capabilities and projects</strong></span><button type="button" class="adm-btn" style="width:auto;margin:0" data-panel="capabilities">Open editor</button></li>
+          <li><span class="adm-item-main"><strong>Contact</strong><br>Phone numbers, email and links</span><button type="button" class="adm-btn" style="width:auto;margin:0" data-panel="contact">Open editor</button></li>
+          <li><span class="adm-item-main"><strong>Footer and search settings</strong><br>Footer text and sharing metadata</span><button type="button" class="adm-btn" style="width:auto;margin:0" data-panel="footer">Open editor</button></li>
         </ul>
       </div>
 
@@ -286,7 +291,7 @@
       <div id="panel-hero" hidden>
         <p class="adm-crumb">Content</p>
         <h1 class="adm-title">Hero</h1>
-        <p class="adm-lead">Draft text for the top of the homepage. Saving updates the draft only. The live website changes only after a future publishing step.</p>
+        <p class="adm-lead">Text for the top of the homepage. Saving updates the CMS record. The public website does not change until a publishing step is available.</p>
         <p class="adm-msg" id="h-status" role="status" aria-live="polite"></p>
         <form id="form-hero" class="adm-form" novalidate>
           <div class="adm-fields">
@@ -309,10 +314,73 @@
           <div id="h-stats" class="adm-stack"></div>
 
           <div class="adm-actions">
-            <button class="adm-btn" id="h-save" type="submit">Save draft</button>
+            <button class="adm-btn" id="h-save" type="submit">Save to CMS</button>
             <button class="adm-btn ghost" id="h-discard" type="button">Discard edits</button>
           </div>
           <p class="adm-msg" id="h-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <!-- Contact (site_settings) -->
+      <div id="panel-contact" hidden>
+        <p class="adm-crumb">Content</p>
+        <h1 class="adm-title">Contact</h1>
+        <p class="adm-lead">Phone numbers, email and links. Saving updates the CMS record. The public website does not change until a publishing step is available. Availability text is not part of this editor yet.</p>
+        <p class="adm-msg" id="c-status" role="status" aria-live="polite"></p>
+        <form id="form-contact" class="adm-form" novalidate>
+          <div id="c-fields" class="adm-fields"></div>
+          <div class="adm-actions"><button class="adm-btn" id="c-save" type="submit">Save to CMS</button></div>
+        </form>
+      </div>
+
+      <!-- Footer and search (site_settings) -->
+      <div id="panel-footer" hidden>
+        <p class="adm-crumb">Content</p>
+        <h1 class="adm-title">Footer and search</h1>
+        <p class="adm-lead">Footer text, search results and link previews. Saving updates the CMS record. The public website does not change until a publishing step is available. The sharing image is chosen in the media library and is not editable here.</p>
+        <p class="adm-msg" id="f-status" role="status" aria-live="polite"></p>
+        <form id="form-footer" class="adm-form" novalidate>
+          <div id="f-fields" class="adm-fields"></div>
+          <div class="adm-actions"><button class="adm-btn" id="f-save" type="submit">Save to CMS</button></div>
+        </form>
+      </div>
+
+      <!-- Achievements (achievements table; existing rows only) -->
+      <div id="panel-achievements" hidden>
+        <p class="adm-crumb">Content</p>
+        <h1 class="adm-title">Achievements</h1>
+        <p class="adm-lead">Performance and impact figures. Each row saves on its own. Rows with formatted detail text are read-only for that text, so the formatting is never lost.</p>
+        <p class="adm-msg" id="ach-status" role="status" aria-live="polite"></p>
+        <div class="adm-actions"><button class="adm-btn ghost" id="ach-refresh" type="button">Reload from CMS</button></div>
+        <div id="ach-list" class="adm-stack"></div>
+      </div>
+
+      <!-- Experience (career_roles; existing roles only) -->
+      <div id="panel-experience" hidden>
+        <p class="adm-crumb">Content</p>
+        <h1 class="adm-title">Experience</h1>
+        <p class="adm-lead">Career roles, timeline and bullets. Put ** around a phrase to make it bold, for example **USD 36M growth** in the text. Saving updates the CMS record. The public website does not change until a publishing step is available.</p>
+        <p class="adm-msg" id="x-status" role="status" aria-live="polite"></p>
+        <div class="adm-actions"><button class="adm-btn ghost" id="x-refresh" type="button">Reload from CMS</button></div>
+        <div id="x-list" class="adm-stack"></div>
+      </div>
+
+      <!-- Capabilities and projects (sections; plain text) -->
+      <div id="panel-capabilities" hidden>
+        <p class="adm-crumb">Content</p>
+        <h1 class="adm-title">Capabilities and projects</h1>
+        <p class="adm-lead">Capability groups and project descriptions. These sections store plain text, so no bold markers are used here. Saving updates the CMS record. The public website does not change until a publishing step is available.</p>
+        <h2 class="adm-h2">Capabilities</h2>
+        <p class="adm-msg" id="cap-status" role="status" aria-live="polite"></p>
+        <form id="form-cap" class="adm-form" novalidate>
+          <div id="k-fields" class="adm-fields"></div>
+          <div class="adm-actions"><button class="adm-btn" id="cap-save" type="submit">Save to CMS</button></div>
+        </form>
+        <h2 class="adm-h2">Projects</h2>
+        <p class="adm-msg" id="prj-status" role="status" aria-live="polite"></p>
+        <form id="form-prj" class="adm-form" novalidate>
+          <div id="p-fields" class="adm-fields"></div>
+          <div class="adm-actions"><button class="adm-btn" id="prj-save" type="submit">Save to CMS</button></div>
         </form>
       </div>
 
