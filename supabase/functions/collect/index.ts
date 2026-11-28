@@ -56,6 +56,13 @@ function os(ua: string): string {
   return 'Other';
 }
 
+// ISO 3166-1 alpha-2 from Cloudflare. "XX" (unknown) and "T1" (Tor) are not countries and are stored as NULL.
+function countryCode(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  if (!/^[A-Z]{2}$/.test(v) || v === 'XX' || v === 'T1') return null;
+  return v;
+}
+
 function cleanUtm(v: unknown): string | null {
   if (typeof v !== 'string') return null;
   const s = v.replace(UTM_RE, '').trim().slice(0, 100);
@@ -90,6 +97,9 @@ Deno.serve(async (req) => {
 
   const ua = req.headers.get('user-agent') ?? '';
   if (!ua || BOT_RE.test(ua)) return new Response(null, { status: 204, headers: cors });
+
+  // Do Not Track: nothing is stored for a visitor who asked not to be tracked.
+  if (req.headers.get('dnt') === '1') return new Response(null, { status: 204, headers: cors });
 
   const raw = await req.text();
   if (raw.length > MAX_BODY_BYTES) return json(413, { error: 'payload too large' });
@@ -168,6 +178,7 @@ Deno.serve(async (req) => {
     browser: browser(ua),
     os: os(ua),
     visitor_hash: hash,
+    country: countryCode(body.country),
   });
   if (error) return json(500, { error: 'unavailable' });
   return new Response(null, { status: 204, headers: cors });

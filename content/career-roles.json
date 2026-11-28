@@ -1,0 +1,102 @@
+{
+  "_note": "Approved CMS snapshot of career_roles (read-only copy), ordered by sort_order. context_line is not stored in the database yet, so it is kept here as static text copied from the approved page.",
+  "roles": [
+    {
+      "key": "lok", "company": "Lake Oil Kenya · Current Role", "title": "Head of Business", "period_label": "Sep 2026 – Present", "period_detail": "Sep 2026 – Present · Nairobi, Kenya",
+      "context_line": "Business leadership · Commercial performance · Sales · Operations · Business development",
+      "bullets": [
+        { "title": "Mandate", "points": [
+          { "text": "Business leadership across sales, operations and business development, aligning commercial and operational priorities.", "segments": [{ "text": "Business leadership across sales, operations and business development, aligning commercial and operational priorities.", "strong": false }] },
+          { "text": "Accountability for business performance, growth and execution across the organisation.", "segments": [{ "text": "Accountability for business performance, growth and execution across the organisation.", "strong": false }] },
+          { "text": "Building operating systems and organisational alignment across cross-functional teams.", "segments": [{ "text": "Building operating systems and organisational alignment across cross-functional teams.", "strong": false }] }
+        ] }
+      ]
+    },
+    {
+      "key": "mmp", "company": "Mount Meru Petroleum Limited · AGM Level", "title": "Head of Sales & Operations", "period_label": "2023 – May 2026", "period_detail": "2023 – May 2026 · Lusaka, Zambia",
+      "context_line": "USD 200M revenue · 90 company-run retail stations · 20M litres/month · 1,200+ employees · Full P&L & CAPEX ownership · Multi-province",
+      "bullets": [
+        { "title": "Revenue & Growth", "points": [
+          { "text": "USD 36M annual revenue uplift (15% growth) — end-to-end ownership of commercial and operational performance across all 90 company-run retail stations; unified network strategy, station-level performance governance, and disciplined execution sustained 12+ consecutive quarters of above-target delivery.", "segments": [{ "text": "USD 36M annual revenue uplift (15% growth)", "strong": true }, { "text": "— end-to-end ownership of commercial and operational performance across all 90 company-run retail stations; unified network strategy, station-level performance governance, and disciplined execution sustained 12+ consecutive quarters of above-target delivery.", "strong": false }] },
+          { "text": "17.5% retail market share for 32 consecutive months — the longest sustained record in company history; built through commercial discipline, not pricing.", "segments": [{ "text": "17.5% retail market share for 32 consecutive months", "strong": true }, { "text": "— the longest sustained record in company history; built through commercial discipline, not pricing.", "strong": false }] },
+          { "text": "Fleet Card Programme (B2B & B2C) built from zero — full go-to-market owned across corporate fleet and individual customers; 30% fuel sales increase within 6 months of launch.", "segments": [{ "text": "Fleet Card Programme (B2B & B2C) built from zero", "strong": true }, { "text": "— full go-to-market owned across corporate fleet and individual customers; 30% fuel sales increase within 6 months of launch.", "strong": false }] },
+          { "text": "Additional commercial product categories — lubricants sales of 30 KL per month and LPG sales of 160 MT per month, alongside fuel retail responsibilities.", "segments": [{ "text": "Additional commercial product categories", "strong": true }, { "text": "— lubricants sales of 30 KL per month and LPG sales of 160 MT per month, alongside fuel retail responsibilities.", "strong": false }] }
+        ] },
+        { "title": "Cost & Efficiency", "points": [
+          { "text": "30% OPEX reduction, USD 3.6M+ saved annually — renegotiated 15+ vendor contracts, rebuilt SOPs across all 90 stations, deployed process automation tracked on a live cost-per-station dashboard.", "segments": [{ "text": "30% OPEX reduction, USD 3.6M+ saved annually", "strong": true }, { "text": "— renegotiated 15+ vendor contracts, rebuilt SOPs across all 90 stations, deployed process automation tracked on a live cost-per-station dashboard.", "strong": false }] },
+          { "text": "58% stock loss eliminated — rebuilt inventory governance under live 20M litre/month operating load without disrupting throughput.", "segments": [{ "text": "58% stock loss eliminated", "strong": true }, { "text": "— rebuilt inventory governance under live 20M litre/month operating load without disrupting throughput.", "strong": false }] },
+          { "text": "Forecourt Automation: 20% operational efficiency gain — Auto-Indenting and Audit Management directed across all 90 company-run retail stations. ERP/CRM: 40% efficiency gain post-implementation — gains measured via pre/post KPI dashboards.", "segments": [{ "text": "Forecourt Automation: 20% operational efficiency gain", "strong": true }, { "text": "— Auto-Indenting and Audit Management directed across all 90 company-run retail stations.", "strong": false }, { "text": "ERP/CRM: 40% efficiency gain post-implementation", "strong": true }, { "text": "— gains measured via pre/post KPI dashboards.", "strong": false }] }
+        ] },
+        { "title": "Expansion & Scale", "points": [
+          { "text": "16 greenfield stations commissioned on schedule — zero post-handover compliance failures; full ownership from site evaluation through CAPEX, regulatory approvals, staffing, and commissioning.", "segments": [{ "text": "16 greenfield stations commissioned on schedule", "strong": true }, { "text": "— zero post-handover compliance failures; full ownership from site evaluation through CAPEX, regulatory approvals, staffing, and commissioning.", "strong": false }] },
+          { "text": "Company-wide KPI scorecard and real-time dashboard — shifted 90-station management from reactive to data-driven across commercial, financial, and operational targets.", "segments": [{ "text": "Company-wide KPI scorecard and real-time dashboard", "strong": true }, { "text": "— shifted 90-station management from reactive to data-driven across commercial, financial, and operational targets.", "strong": false }] },
+          { "text": "1,200+ people led across Ops, Sales, Finance, HR, and Compliance — 100% regulatory compliance maintained throughout.", "segments": [{ "text": "1,200+ people led", "strong": true }, { "text": "across Ops, Sales, Finance, HR, and Compliance — 100% regulatory compliance maintained throughout.", "strong": false }] },
+          { "text": "Fuel e-commerce channel built from zero — 500 KL annual fuel delivery volume, achieved within 12 months — established new digital revenue channel and operational model over a 12-month period.", "segments": [{ "text": "Fuel e-commerce channel built from zero — 500 KL annual fuel delivery volume, achieved within 12 months", "strong": true }, { "text": "— established new digital revenue channel and operational model over a 12-month period.", "strong": false }] },
+          { "text": "Supply chain and distribution directed for six months — zero dry-outs across all retail stations; uninterrupted on-time delivery for commercial (B2B) and mining customers under full operating load.", "segments": [{ "text": "Supply chain and distribution directed for six months", "strong": true }, { "text": "— zero dry-outs across all retail stations; uninterrupted on-time delivery for commercial (B2B) and mining customers under full operating load.", "strong": false }] },
+          { "text": "2 million-litre city fuel depot commissioned end-to-end — from team build-out and capability design through to full operational readiness and throughput stabilisation.", "segments": [{ "text": "2 million-litre city fuel depot commissioned end-to-end", "strong": true }, { "text": "— from team build-out and capability design through to full operational readiness and throughput stabilisation.", "strong": false }] }
+        ] },
+        { "title": "AI & Data-Led Operations", "points": [
+          { "text": "Integrated practical AI applications into daily sales and operational workflows — supporting demand forecasting, decision support, and performance tracking at network level.", "segments": [{ "text": "Integrated practical AI applications into daily sales and operational workflows", "strong": true }, { "text": "— supporting demand forecasting, decision support, and performance tracking at network level.", "strong": false }] },
+          { "text": "Applied selectively to enhance speed and accuracy of execution without introducing dependency — improving responsiveness across commercial and operational decisions.", "segments": [{ "text": "Applied selectively to", "strong": false }, { "text": "enhance speed and accuracy of execution without introducing dependency", "strong": true }, { "text": "— improving responsiveness across commercial and operational decisions.", "strong": false }] }
+        ] }
+      ]
+    },
+    {
+      "key": "rbp", "company": "Reliance BP Mobility Limited · Promoted from Truck Stop Manager", "title": "Network Development Manager", "period_label": "2017 – 2023", "period_detail": "2017 – 2023 · India · 6 Years",
+      "context_line": "State-wide company-owned, company-operated (COCO) network, run through operators · 25+ direct reports · Fleet Card Programme (B2B & B2C) · OPEX & commercial budget",
+      "bullets": [
+        { "title": "Revenue & Commercial", "points": [
+          { "text": "15–20% annual sales growth for six consecutive years — directed multi-year plans, operator performance management, and promotional programmes that consistently beat commercial targets by 10–15%.", "segments": [{ "text": "15–20% annual sales growth for six consecutive years", "strong": true }, { "text": "— directed multi-year plans, operator performance management, and promotional programmes that consistently beat commercial targets by 10–15%.", "strong": false }] },
+          { "text": "Fleet Card Programme (B2B & B2C) — drove and sustained approximately 15% growth in fleet-channel network sales through structured operator engagement, performance tracking, and channel discipline.", "segments": [{ "text": "Fleet Card Programme (B2B & B2C)", "strong": true }, { "text": "— drove and sustained approximately 15% growth in fleet-channel network sales through structured operator engagement, performance tracking, and channel discipline.", "strong": false }] }
+        ] },
+        { "title": "Efficiency & Compliance", "points": [
+          { "text": "Implemented OMS across 30+ retail outlets — standardised order management, improved supply visibility, and strengthened execution consistency across the operator network.", "segments": [{ "text": "Implemented OMS across 30+ retail outlets", "strong": true }, { "text": "— standardised order management, improved supply visibility, and strengthened execution consistency across the operator network.", "strong": false }] },
+          { "text": "100% regulatory, safety, and environmental compliance maintained throughout a multi-year transformation.", "segments": [{ "text": "100% regulatory, safety, and environmental compliance", "strong": true }, { "text": "maintained throughout a multi-year transformation.", "strong": false }] }
+        ] },
+        { "title": "Expansion & Scale", "points": [
+          { "text": "8 new dealers onboarded — each committing ~USD 1.2M in station investment; partner evaluation and governance frameworks converted prospect conversations into long-term committed capital.", "segments": [{ "text": "8 new dealers onboarded", "strong": true }, { "text": "— each committing ~USD 1.2M in station investment; partner evaluation and governance frameworks converted prospect conversations into long-term committed capital.", "strong": false }] },
+          { "text": "25+ person cross-functional team led across channel development, partner evaluation and governance frameworks.", "segments": [{ "text": "25+ person cross-functional team", "strong": true }, { "text": "led across channel development, partner evaluation and governance frameworks.", "strong": false }] }
+        ] },
+        { "title": "Operations & Network Control", "points": [
+          { "text": "Owned operational performance across 30+ retail stations (COCO and DODO) spanning 10 districts in Tamil Nadu — ensuring network-level discipline across distributed assets.", "segments": [{ "text": "Owned operational performance across 30+ retail stations", "strong": true }, { "text": "(COCO and DODO) spanning 10 districts in Tamil Nadu — ensuring network-level discipline across distributed assets.", "strong": false }] },
+          { "text": "Product loss held materially below industry benchmarks — protecting channel partner economics through strengthened inventory governance and loss control systems.", "segments": [{ "text": "Product loss held materially below industry benchmarks", "strong": true }, { "text": "— protecting channel partner economics through strengthened inventory governance and loss control systems.", "strong": false }] },
+          { "text": "Stepped in as state-level SPOC for approximately 10 months — supporting senior leadership on network performance, issue resolution, and operational continuity.", "segments": [{ "text": "Stepped in as", "strong": false }, { "text": "state-level SPOC for approximately 10 months", "strong": true }, { "text": "— supporting senior leadership on network performance, issue resolution, and operational continuity.", "strong": false }] }
+        ] }
+      ]
+    },
+    {
+      "key": "pj", "company": "Papa John's International", "title": "Restaurant GM → Acting Operations Manager", "period_label": "2014 – 2016", "period_detail": "2014 – 2016 · Saudi Arabia · Acting Operations Manager (10 months)",
+      "context_line": "Multi-site QSR · 5 new stores opened · Regional Training lead · Acting Operations Manager",
+      "bullets": [
+        { "title": "Key Achievements", "points": [
+          { "text": "Held all-in OPEX below 28% — while simultaneously opening 5 new stores and stepping up as Acting Operations Manager during a leadership gap.", "segments": [{ "text": "Held all-in OPEX below", "strong": false }, { "text": "28%", "strong": true }, { "text": "— while simultaneously opening 5 new stores and stepping up as Acting Operations Manager during a leadership gap.", "strong": false }] },
+          { "text": "Directed the regional Training Department; designed onboarding curricula, brand standards training, and new store readiness programmes adopted across the entire Saudi network.", "segments": [{ "text": "Directed the regional Training Department; designed onboarding curricula, brand standards training, and new store readiness programmes adopted across the entire Saudi network.", "strong": false }] }
+        ] }
+      ]
+    },
+    {
+      "key": "pc", "company": "Global Franchise Architect (Pizza Corner)", "title": "Assistant Restaurant General Manager", "period_label": "Feb 2014 – Aug 2014", "period_detail": "Feb 2014 – Aug 2014 · India",
+      "context_line": "Full P&L accountability · Unit economics · Team performance · Guest experience",
+      "bullets": [
+        { "title": "Operations & Delivery", "points": [
+          { "text": "Ran end-to-end restaurant operations with full accountability across guest experience, team performance, and unit economics — maintaining cost discipline while sustaining service standards and profitability.", "segments": [{ "text": "Ran end-to-end restaurant operations with", "strong": false }, { "text": "full accountability across guest experience, team performance, and unit economics", "strong": true }, { "text": "— maintaining cost discipline while sustaining service standards and profitability.", "strong": false }] },
+          { "text": "Installed operational and cost controls that held expenses within defined thresholds without compromising throughput or customer experience.", "segments": [{ "text": "Installed operational and cost controls", "strong": true }, { "text": "that held expenses within defined thresholds without compromising throughput or customer experience.", "strong": false }] }
+        ] },
+        { "title": "Team & Capability", "points": [
+          { "text": "Built and developed team capability delivering approximately 35% internal promotion rate — became a trusted input into performance and progression decisions at unit level.", "segments": [{ "text": "Built and developed team capability delivering approximately", "strong": false }, { "text": "35% internal promotion rate", "strong": true }, { "text": "— became a trusted input into performance and progression decisions at unit level.", "strong": false }] }
+        ] }
+      ]
+    },
+    {
+      "key": "mcd", "company": "Hard Castle Restaurants (McDonald's) · Promoted MT → ARGM in 2 years", "title": "Assistant Restaurant General Manager", "period_label": "2012 – 2014", "period_detail": "2012 – 2014 · India",
+      "context_line": "QSR · 40%+ revenue growth · 95%+ customer satisfaction · Internal promotion rate ~35%",
+      "bullets": [
+        { "title": "Key Achievements", "points": [
+          { "text": "40%+ restaurant revenue growth — quality-focused service systems and crew productivity frameworks maintained customer satisfaction above 95% for four consecutive years.", "segments": [{ "text": "40%+ restaurant revenue growth", "strong": true }, { "text": "— quality-focused service systems and crew productivity frameworks maintained customer satisfaction above 95% for four consecutive years.", "strong": false }] },
+          { "text": "Supported 3 new outlet openings; achieved ~35% internal promotion rate through structured coaching — above industry norms.", "segments": [{ "text": "Supported 3 new outlet openings; achieved ~35% internal promotion rate through structured coaching — above industry norms.", "strong": false }] },
+          { "text": "Promoted from Management Trainee to ARGM in 2 years — ahead of the standard track.", "segments": [{ "text": "Promoted from Management Trainee to ARGM in 2 years — ahead of the standard track.", "strong": false }] }
+        ] }
+      ]
+    }
+  ]
+}

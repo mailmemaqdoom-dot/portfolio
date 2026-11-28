@@ -2,6 +2,7 @@
 // Every number comes from collected events. Empty ranges show empty states, never sample data.
 // All dates are UTC because the collector stores UTC.
 import { $, el, fmtDate, setMsg } from './util.js';
+import { loadGeo } from './geo.js';
 
 let sb = null;
 let mode = '30';
@@ -48,7 +49,7 @@ function todayUtc() {
   return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()));
 }
 
-function currentRange() {
+export function currentRange() {
   const end = todayUtc();
   if (mode === 'custom') return { from: $('an-from').value, to: $('an-to').value };
   if (mode === 'ytd') return { from: utcDay(new Date(Date.UTC(end.getUTCFullYear(), 0, 1))), to: utcDay(end) };
@@ -75,6 +76,7 @@ export async function load() {
   report = data;
   setMsg($('an-msg'), '');
   render(report);
+  loadGeo(sb, { from, to });
 }
 
 // ---------- Rendering helpers ----------

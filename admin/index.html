@@ -131,7 +131,7 @@
         <li><button type="button" class="adm-navbtn" data-panel="health" data-icon="health" aria-current="false" title="Website health"><span class="adm-navlabel">Website health</span></button></li>
         <li><button type="button" class="adm-navbtn" data-panel="activity" data-icon="activity" aria-current="false" title="Activity history"><span class="adm-navlabel">Activity history</span></button></li>
         <li><button type="button" class="adm-navbtn" data-panel="analytics" data-icon="analytics" aria-current="false" title="Analytics"><span class="adm-navlabel">Analytics</span></button></li>
-        <li><button type="button" class="adm-navbtn" data-panel="publishing" data-icon="publishing" aria-current="false" title="Publishing"><span class="adm-navlabel">Publishing <span class="adm-tag plan">Planned</span></span></button></li>
+        <li><button type="button" class="adm-navbtn" data-panel="publishing" data-icon="publishing" aria-current="false" title="Publishing"><span class="adm-navlabel">Publishing</span></button></li>
       </ul>
       <p class="adm-side-label">Administration</p>
       <ul class="adm-nav">
@@ -450,8 +450,11 @@
             <div class="adm-actions">
               <button type="button" class="adm-btn" id="media-alt-save" style="width:auto">Save description</button>
               <button type="button" class="adm-btn ghost" id="media-copy" style="width:auto">Copy private path</button>
+              <button type="button" class="adm-btn ghost" id="media-replace" style="width:auto">Replace image</button>
               <button type="button" class="adm-btn danger" id="media-delete" style="width:auto">Delete asset</button>
             </div>
+            <input type="file" id="media-replace-file" accept="image/jpeg,image/png,image/webp,image/avif" hidden>
+            <div class="adm-progress" id="media-replace-progress" hidden><span id="media-replace-bar"></span></div>
             <p class="adm-msg" id="media-detail-msg" role="status" aria-live="polite"></p>
             <div class="adm-confirm" id="media-confirm" hidden>
               <p>Delete this file permanently? It is removed from storage and cannot be restored. The live website is not affected.</p>
@@ -621,6 +624,26 @@
             </div>
           </section>
 
+          <section class="adm-section" aria-labelledby="geo-title">
+            <h2 class="adm-h2" id="geo-title">Geographic insights</h2>
+            <p class="adm-note">Countries come from Cloudflare's network. This site does not store IP addresses. Visitors with Do Not Track switched on are not recorded. Visits with no country are shown as Unknown.</p>
+            <p class="adm-msg" id="geo-msg" role="status" aria-live="polite"></p>
+            <article class="adm-card" id="geo-empty" hidden></article>
+            <div id="geo-body" hidden>
+              <div class="adm-grid" id="geo-kpis"></div>
+              <article class="adm-card">
+                <div id="geo-map" class="adm-geo-map"></div>
+                <p class="adm-note">Darker shading means a larger share of page views. Hover a country for its figures. The table below gives the same figures for keyboard and screen-reader users.</p>
+              </article>
+              <div class="adm-two">
+                <article class="adm-card"><h3 class="adm-h2">Top five countries</h3><div id="geo-top"></div></article>
+                <article class="adm-card"><h3 class="adm-h2">Top pages by country</h3><div id="geo-pages"></div></article>
+              </div>
+              <article class="adm-card"><h3 class="adm-h2">Countries</h3><div id="geo-table" class="adm-geo-scroll"></div></article>
+              <article class="adm-card"><h3 class="adm-h2">Daily page views by country</h3><p class="adm-note">The most visited countries, one line each, for UTC days in the range.</p><div id="geo-daily"></div></article>
+            </div>
+          </section>
+
           <section class="adm-section">
             <h2 class="adm-h2">How these numbers are counted</h2>
             <article class="adm-card">
@@ -649,10 +672,23 @@
       <!-- Publishing (not connected) -->
       <div id="panel-publishing" hidden>
         <p class="adm-crumb">Operations</p>
-        <h1 class="adm-title">Publishing</h1>
-        <article class="adm-card">
-          <p class="adm-empty"><strong>Not connected.</strong> There is no publishing step yet. Drafts do not change the live website.</p>
-        </article>
+        <h1 class="adm-title">Publishing centre</h1>
+        <p class="adm-lead">Saved changes do not reach the public website until you approve them here. Approved content is committed to GitHub, Cloudflare Pages rebuilds the site, and the live page is then checked against the approved version.</p>
+        <div class="adm-grid" id="pub-status"></div>
+        <section class="adm-section">
+          <h2 class="adm-h2">Pending changes</h2>
+          <article class="adm-card">
+            <div class="adm-filter-bar"><button type="button" class="adm-btn ghost" id="pub-preview" style="width:auto;margin:0">Preview changes</button></div>
+            <div id="pub-changes"></div>
+            <label class="adm-check"><input type="checkbox" id="pub-confirm"> I have reviewed these changes and approve publishing this exact version.</label>
+            <div class="adm-filter-bar"><button type="button" class="adm-btn" id="pub-publish" style="width:auto;margin:0" disabled>Approve and publish</button><button type="button" class="adm-btn ghost" id="pub-check" style="width:auto;margin:0">Check live page</button></div>
+            <p class="adm-msg" id="pub-msg" role="status" aria-live="polite"></p>
+          </article>
+        </section>
+        <section class="adm-section">
+          <h2 class="adm-h2">Publishing history</h2>
+          <article class="adm-card"><div id="pub-history" class="adm-geo-scroll"></div></article>
+        </section>
       </div>
 
       <!-- Settings -->

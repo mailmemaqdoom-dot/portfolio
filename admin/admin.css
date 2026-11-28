@@ -495,3 +495,29 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .adm-side, .adm-drop, .adm-progress > span { transition: none; }
 }
+
+/* ---------- Geographic insights ---------- */
+.adm-geo-map { width: 100%; }
+.adm-geo-svg { width: 100%; height: auto; display: block; }
+.adm-geo-svg path { stroke: var(--border); stroke-width: 0.5; vector-effect: non-scaling-stroke; }
+.adm-geo-svg path:hover { stroke: var(--tx); }
+.adm-geo-svg .geo-q0 { fill: var(--card-h); }
+.adm-geo-svg .geo-q1 { fill: rgba(194,158,80,0.22); }
+.adm-geo-svg .geo-q2 { fill: rgba(194,158,80,0.42); }
+.adm-geo-svg .geo-q3 { fill: rgba(194,158,80,0.66); }
+.adm-geo-svg .geo-q4 { fill: var(--gold); }
+.adm-geo-scroll { overflow-x: auto; }
+.adm-geo-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.adm-geo-table th, .adm-geo-table td { padding: .45rem .5rem; border-bottom: 1px solid var(--border); text-align: left; overflow-wrap: anywhere; }
+.adm-geo-table .num { text-align: right; font-family: 'DM Mono', monospace; }
+.adm-geo-block { margin-bottom: .9rem; }
+.adm-geo-sub { margin: 0 0 .3rem; font-size: .9rem; }
+.adm-geo-list { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.adm-geo-list li { display: flex; justify-content: space-between; gap: .75rem; padding: .2rem 0; overflow-wrap: anywhere; }
+.adm-spark-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 45%) auto; gap: .6rem; align-items: center; margin-bottom: .5rem; font-size: .88rem; }
+.adm-spark { width: 100%; height: 40px; display: block; }
+.adm-spark-line { fill: none; stroke: var(--gold); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
+/* ---------- Publishing centre ---------- */
+.adm-check { display: flex; gap: .55rem; align-items: flex-start; margin: .9rem 0; font-size: .92rem; }
+.adm-check input { margin-top: .2rem; }

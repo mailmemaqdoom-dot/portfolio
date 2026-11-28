@@ -1,0 +1,29 @@
+{
+  "_note": "Approved CMS snapshot used by scripts/build-site.mjs. Hero values were copied from the live hero row (read-only) and match the reference page text.",
+  "hero": {
+    "name": "Mohamed Magdoom",
+    "role_line": "GM · Head of Business · Head of Sales · Head of Operations · Business Development",
+    "eyebrow": "Retail & Multi-Site Operations Executive",
+    "positioning": "I build and scale multi-site, high-volume businesses where revenue growth and cost discipline are delivered simultaneously — not as trade-offs.",
+    "proof_line": "Previously at Mount Meru Petroleum (2023 – May 2026): USD 36M growth alongside 30% cost reduction across a USD 200M operation — executed under full operating load.",
+    "credibility_line": "4 Countries · 2 Continents · 14+ Years of Leadership",
+    "quote": "\"I stay close enough to the business to know when the numbers are lying.\"",
+    "metrics_strip": [
+      { "label": "P&L", "value": "USD 200M" },
+      { "label": "Stations", "value": "90" },
+      { "label": "People", "value": "1,200+" },
+      { "label": "Litres/Month", "value": "20M" }
+    ],
+    "stats": [
+      { "label": "P&L Owned", "value": "200", "suffix": "M", "prefix": "$" },
+      { "label": "Retail Stations", "value": "90", "suffix": "+" },
+      { "label": "People Led", "value": "1200", "suffix": "+" },
+      { "label": "Years of Leadership", "value": "14", "suffix": "+ Yrs" }
+    ],
+    "cta_buttons": [
+      { "href": "#career", "kind": "anchor", "label": "View Experience →" },
+      { "href": "#", "kind": "resume", "label": "↓ Resume" },
+      { "href": "https://wa.me/917550270450", "kind": "external", "label": "WhatsApp" }
+    ]
+  }
+}

@@ -4,7 +4,9 @@ import * as media from './media.js';
 import * as resume from './resume.js';
 import * as insights from './insights.js';
 import * as content from './content.js';
+import * as publishing from './publishing.js';
 import { $ } from './util.js';
+import { mountPicker, isValidSocialImage, DEFAULT_SOCIAL_IMAGE } from './asset-picker.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD = 12;
@@ -20,6 +22,7 @@ media.init(sb);
 resume.init(sb);
 insights.init(sb);
 content.init(sb);
+publishing.init(sb);
 
 let routing = false;
 let recoveryMode = false;
@@ -365,6 +368,7 @@ function setPanel(name) {
       && !window.confirm('Leave without saving your achievement edits? They are not saved to the CMS yet.')) {
     return;
   }
+  if (name === 'publishing') publishing.load();
   currentPanel = name;
   for (const p of PANELS) {
     const node = $(`panel-${p}`);
@@ -716,6 +720,7 @@ const SITE_FIELDS = {
     { key: 'og_description', label: 'Sharing description', max: 200 },
     { key: 'og_url', label: 'Sharing URL', max: 200, url: true },
     { key: 'og_image_alt', label: 'Sharing image description', max: 200 },
+    { key: 'og_image_path', label: 'Sharing image', max: 200, required: true, asset: true },
     { key: 'canonical_url', label: 'Canonical URL', max: 200, url: true },
     { key: 'twitter_card', label: 'Card type', select: ['summary', 'summary_large_image'] },
     { key: 'twitter_image_alt', label: 'Card image description', max: 200 },
@@ -727,6 +732,33 @@ let siteSaving = false;
 
 function siteInputId(key) { return `s-${key}`; }
 
+// Sharing image: the value is a repository path. Library images are copied into the site when a publish is approved.
+function socialImageField(f) {
+  const hidden = heroEl('input', { id: siteInputId(f.key), type: 'hidden' });
+  const current = heroEl('p', { className: 'adm-note', id: 's-og-current' });
+  const picker = heroEl('div', { id: 's-og-picker', hidden: true });
+  const chooseBtn = heroEl('button', { type: 'button', className: 'adm-btn ghost', style: 'width:auto;margin:0', textContent: 'Choose from media library' });
+  const defaultBtn = heroEl('button', { type: 'button', className: 'adm-btn ghost', style: 'width:auto;margin:0', textContent: 'Use the default image' });
+  const setValue = (path) => { hidden.value = path; refreshSocialImageLabel(); picker.hidden = true; };
+  chooseBtn.addEventListener('click', async () => {
+    picker.hidden = !picker.hidden;
+    if (!picker.hidden) await mountPicker(sb, picker, (path) => setValue(path));
+  });
+  defaultBtn.addEventListener('click', () => setValue(DEFAULT_SOCIAL_IMAGE));
+  return heroEl('div', { className: 'adm-field' }, [
+    heroEl('span', { className: 'adm-label', textContent: f.label }),
+    current, hidden,
+    heroEl('div', { className: 'adm-actions' }, [chooseBtn, defaultBtn]),
+    picker,
+  ]);
+}
+
+function refreshSocialImageLabel() {
+  const node = document.getElementById('s-og-current');
+  const input = document.getElementById(siteInputId('og_image_path'));
+  if (node && input) node.textContent = `Current image: ${input.value || 'not set'}`;
+}
+
 // Build the form from one saved row. Null becomes an empty string, so the dirty check compares like with like.
 function siteToForm(row) {
   return Object.fromEntries(SITE_ALL.map(f => [f.key, row[f.key] === null || row[f.key] === undefined ? '' : String(row[f.key])]));
@@ -735,6 +767,7 @@ function siteToForm(row) {
 function renderSiteFields(group, containerId) {
   const box = $(containerId);
   box.replaceChildren(...SITE_FIELDS[group].map(f => {
+    if (f.asset) return socialImageField(f);
     if (f.select) {
       const sel = heroEl('select', { id: siteInputId(f.key), className: 'adm-input' });
       for (const opt of f.select) sel.append(heroEl('option', { value: opt, textContent: opt }));
@@ -747,6 +780,7 @@ function renderSiteFields(group, containerId) {
 
 function fillSite(form) {
   for (const f of SITE_ALL) $(siteInputId(f.key)).value = form[f.key] ?? '';
+  refreshSocialImageLabel();
 }
 
 function collectSite() {
@@ -777,6 +811,7 @@ function validateSite(form, group) {
     if (v && f.year && !/^\d{4}$/.test(v)) return `${f.label} must be a four-digit year.`;
     if (v && f.year && (Number(v) < 2020 || Number(v) > 2100)) return `${f.label} must be between 2020 and 2100.`;
     if (f.select && v && !f.select.includes(v)) return `${f.label} must be one of the listed options.`;
+    if (f.asset && v && !isValidSocialImage(v)) return `${f.label} must be the default image or an image chosen from the library.`;
   }
   return '';
 }

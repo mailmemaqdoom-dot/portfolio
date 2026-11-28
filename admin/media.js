@@ -43,6 +43,8 @@ function wire() {
   }));
   $('media-alt-save').addEventListener('click', saveAlt);
   $('media-copy').addEventListener('click', copyPath);
+  $('media-replace').addEventListener('click', () => $('media-replace-file').click());
+  $('media-replace-file').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) replaceSelected(f); });
   $('media-delete').addEventListener('click', () => { $('media-confirm').hidden = false; });
   $('media-confirm-no').addEventListener('click', () => { $('media-confirm').hidden = true; });
   $('media-confirm-yes').addEventListener('click', removeSelected);
@@ -209,6 +211,64 @@ async function copyPath() {
   } catch {
     setMsg($('media-detail-msg'), 'Copy did not work. Select the path from the details instead.', 'err');
   }
+}
+
+// Replaces the file behind an asset. The asset keeps its id, description and any links to it.
+// Order: upload the new file, point the record at it, then remove the old file. Nothing is left unlinked on failure.
+async function replaceSelected(file) {
+  if (!selected || busy) return;
+  const target = selected;
+  const problem = await checkFile(file, IMAGE_MIMES);
+  if (problem) { setMsg($('media-detail-msg'), problem, 'err'); return; }
+  let size;
+  try {
+    size = await readImageSize(file);
+  } catch {
+    setMsg($('media-detail-msg'), 'This image could not be read. It may be damaged, or this browser cannot decode it.', 'err');
+    return;
+  }
+  const mime = mimeFor(file);
+  const path = `images/${crypto.randomUUID()}.${EXT_OUT[mime]}`;
+  setBusy(true);
+  $('media-replace').disabled = true;
+  $('media-replace-progress').hidden = false;
+  setMsg($('media-detail-msg'), 'Uploading the replacement…');
+  try {
+    await uploadObject(sb, path, file, mime, (p) => {
+      $('media-replace-bar').style.width = `${Math.round(p * 100)}%`;
+    });
+  } catch (err) {
+    finishReplace();
+    setMsg($('media-detail-msg'), `${err.message} The current image is unchanged.`, 'err');
+    return;
+  }
+  const { error } = await sb.from('media_assets').update({
+    storage_path: path,
+    mime_type: mime,
+    size_bytes: file.size,
+    width: size.width,
+    height: size.height,
+    original_name: cleanName(file.name),
+  }).eq('id', target.id);
+  if (error) {
+    await sb.storage.from(BUCKET).remove([path]);
+    finishReplace();
+    setMsg($('media-detail-msg'), `${saveErrorText(error)} The current image is unchanged.`, 'err');
+    return;
+  }
+  const { error: removeError } = await sb.storage.from(BUCKET).remove([target.storage_path]);
+  finishReplace();
+  await load();
+  setMsg($('media-detail-msg'), removeError
+    ? 'Image replaced. The previous file could not be removed from storage; it is private and no longer linked.'
+    : 'Image replaced. The description and links are unchanged.', removeError ? 'err' : 'ok');
+}
+
+function finishReplace() {
+  setBusy(false);
+  $('media-replace').disabled = false;
+  $('media-replace-progress').hidden = true;
+  $('media-replace-bar').style.width = '0';
 }
 
 async function removeSelected() {

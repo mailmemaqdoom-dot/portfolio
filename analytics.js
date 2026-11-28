@@ -6,7 +6,8 @@
   if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   if (location.pathname.indexOf('/admin') === 0) return;
 
-  var ENDPOINT = 'https://vafhjanttehbbtfrbkcs.supabase.co/functions/v1/collect';
+  // Same-site endpoint: a Cloudflare Pages Function adds the visitor's country and forwards the event to the collector.
+  var ENDPOINT = '/collect';
 
   // text/plain keeps the request "simple", so the browser sends no pre-flight check.
   function send(payload) {
